@@ -4,7 +4,7 @@ import './SearchBox.css'
 import {useState} from "react"
 export default function SearchBox({weather}){
     const API_URL="https://api.openweathermap.org/data/2.5/weather";
-    const API_KEY="fde8e3693254bdf88f1b52bfeb05c069";
+    const API_KEY=import.meta.env.VITE_OPENWEATHER_KEY;
     let [city,setCity]=useState("");
     let getWeatherInfo=async ()=>{
         let response=await fetch(`${API_URL}?q=${city}&appid=${API_KEY}`);
